@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>Turske serije</title>
+  <style>
+    body {
+      background-color: #181818;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1 {
+      background: #111;
+      padding: 20px;
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin: 30px auto;
+      max-width: 1000px;
+    }
+
+    .item {
+      width: 200px;
+      cursor: pointer;
+    }
+
+    .item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #000;
+      transition: transform 0.3s ease;
+    }
+
+    .item img:hover {
+      transform: scale(1.05);
+    }
+
+    video {
+      margin-top: 20px;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #000;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>TURSKE SERIJE</h1>
+
+  <div class="container" id="series-container">
+
+    <div class="item" onclick="playVideo('http://aes1.alphatx.me:80/series/1d5d10bbc8/597f09cf1152/821796.mp4')">
+      <img src="https://image.tmdb.org/t/p/w600_and_h900_bestv2/heUxSI3Ul0L53XuziidcWv9GoQo.jpg" alt="Serija 1">
+      <p>Bir Zamanlar Istanbul – Epizoda 1</p>
+    </div>
+
+    <div class="item" onclick="playVideo('http://aes1.alphatx.me:80/series/1d5d10bbc8/597f09cf1152/821826.mp4')">
+      <img src="https://image.tmdb.org/t/p/w600_and_h900_bestv2/oEzRpYdkULJjv8kN2740CbFc13d.jpg" alt="Serija 2">
+      <p>Bir Zamanlar Istanbul – Epizoda 2</p>
+    </div>
+
+    <div class="item" onclick="playVideo('http://aes1.alphatx.me:80/series/1d5d10bbc8/597f09cf1152/821824.mp4')">
+      <img src="https://image.tmdb.org/t/p/w600_and_h900_bestv2/3MGWHmUR0ezgQS5FQbjydG2nfLC.jpg" alt="Serija 3">
+      <p>Bir Zamanlar Istanbul – Epizoda 3</p>
+    </div>
+
+  </div>
+
+  <div id="player"></div>
+
+  <script>
+    function playVideo(url) {
+      const player = document.getElementById("player");
+      player.innerHTML = `
+        <video controls autoplay>
+          <source src="${url}" type="video/mp4">
+          Vaš preglednik ne podržava video tag.
+        </video>
+      `;
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
